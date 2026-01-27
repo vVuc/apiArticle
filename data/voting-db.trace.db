@@ -1,0 +1,6 @@
+2026-01-26 13:51:03.512246-03:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "[*]NAME CATEGORIES"; SQL statement:
+NAME CATEGORIES [42000-240]
+2026-01-26 13:51:32.780899-03:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "CATARTICLE_CATEGORY" not found; SQL statement:
+SELECT * FROM CATARTICLE_CATEGORY EGORIES [42102-240]
