@@ -5,6 +5,6 @@ import lombok.Data;
 
 @Data
 public class CreaterCategoryRequest {
-    @NotBlank
+    @NotBlank(message = "O name é obrigatório")
     private String name;
 }

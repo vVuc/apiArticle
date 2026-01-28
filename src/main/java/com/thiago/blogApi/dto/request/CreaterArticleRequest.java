@@ -14,16 +14,16 @@ import java.util.Set;
 @AllArgsConstructor
 @NoArgsConstructor
 public class CreaterArticleRequest {
-    @NotBlank
+    @NotBlank(message = "O title é obrigatório")
     @Length(max = 130)
     private String title;
-    @NotBlank
+    @NotBlank(message = "O content é obrigatório")
     @Length(max = 10000)
     private String content;
     @Email
-    @NotBlank
+    @NotBlank(message = "O ownerEmail é obrigatório")
     private String ownerEmail;
-    @NotBlank
+    @NotBlank(message = "O categoriesId é um array obrigatório")
     @Size(min = 1,max = 5,message = "O artigo deve ter ao menos 1 categoria e no máximo 5")
     private Set<Long> categoriesId;
 

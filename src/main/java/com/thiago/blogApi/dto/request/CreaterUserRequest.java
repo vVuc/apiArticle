@@ -9,19 +9,20 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Data
+@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class CreaterUserRequest {
 
-    @NotBlank
+    @NotBlank(message = "O name é obrigatório")
     @Size(max = 100,min = 1,message = "Nome deve estar entra 100 e 1 caracters")
     private String name;
 
-    @NotBlank
+    @NotBlank(message = "O Email é obrigatório")
     @Email
     private String email;
 
-    @NotBlank
+    @NotBlank(message = "A password é obrigatório")
     @Size(min = 8,message = "A senha dever ter ao menos 8 caracters")    
     private String password;
 

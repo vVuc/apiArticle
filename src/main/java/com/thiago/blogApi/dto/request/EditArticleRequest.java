@@ -15,6 +15,6 @@ public class EditArticleRequest {
     private String content;
     @Size(min = 1,max = 5,message = "O artigo deve ter ao menos 1 categoria e no máximo 5")
     private Set<Long> categoriesId;
-    @NotBlank
+    @NotBlank(message = "O articleId é obrigatório")
     private Long articleId;
 }
