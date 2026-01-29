@@ -1,6 +1,7 @@
 package com.thiago.blogApi.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 import org.hibernate.validator.constraints.Length;
@@ -15,6 +16,6 @@ public class EditArticleRequest {
     private String content;
     @Size(min = 1,max = 5,message = "O artigo deve ter ao menos 1 categoria e no máximo 5")
     private Set<Long> categoriesId;
-    @NotBlank(message = "O articleId é obrigatório")
+    @NotNull(message = "O articleId é obrigatório")
     private Long articleId;
 }
