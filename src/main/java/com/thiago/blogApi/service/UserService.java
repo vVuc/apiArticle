@@ -2,6 +2,7 @@ package com.thiago.blogApi.service;
 
 import com.thiago.blogApi.entity.ArticleEntity;
 import com.thiago.blogApi.entity.CategoryEntity;
+import com.thiago.blogApi.exception.ConflictException;
 import com.thiago.blogApi.repository.CategoryRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -13,6 +14,7 @@ import com.thiago.blogApi.repository.UserRepository;
 
 import lombok.RequiredArgsConstructor;
 
+import java.util.Optional;
 import java.util.Set;
 
 // - Pode se registrar no sistema
@@ -30,19 +32,14 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class UserService {
     private final PasswordEncoder passwordEncoder;
-    private final CategoryRepository categoryRepository;
     private final UserRepository userRepository;
 
 
     public void registerUser(String name, String email, String password) {
         System.out.println("A requisição está sendo processada");
-        if (name.length() > 100) {
-            System.out.println("ERRO NOME DE USUARIO MT GRANDE É MAIS DE 1000 AHHHHHH");
-        }
 
-        if (password.length() < 8) {
-            System.out.println("Erro: a semha é muito pequena é menso de 8 uhhhh");
-            return;
+        if (userRepository.existsByEmail(email)){
+            throw new ConflictException("Este email já foi cadastrado");
         }
 
         String newPassword = passwordEncoder.encode(password);
