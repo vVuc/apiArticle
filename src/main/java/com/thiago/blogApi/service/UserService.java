@@ -1,9 +1,6 @@
 package com.thiago.blogApi.service;
 
-import com.thiago.blogApi.entity.ArticleEntity;
-import com.thiago.blogApi.entity.CategoryEntity;
 import com.thiago.blogApi.exception.ConflictException;
-import com.thiago.blogApi.repository.CategoryRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -13,9 +10,6 @@ import com.thiago.blogApi.repository.UserRepository;
 // Se registrar como usuario no sistema
 
 import lombok.RequiredArgsConstructor;
-
-import java.util.Optional;
-import java.util.Set;
 
 // - Pode se registrar no sistema
 // - Quando clicado na tela de *Registrar*

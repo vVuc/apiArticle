@@ -1,7 +1,6 @@
 package com.thiago.blogApi.service;
 
 import com.thiago.blogApi.entity.CategoryEntity;
-import com.thiago.blogApi.exception.BadRequestException;
 import com.thiago.blogApi.exception.ConflictException;
 import com.thiago.blogApi.repository.CategoryRepository;
 import lombok.RequiredArgsConstructor;
