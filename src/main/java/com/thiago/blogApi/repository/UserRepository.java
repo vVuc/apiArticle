@@ -23,5 +23,7 @@ public interface UserRepository extends JpaRepository<UserEntity,Long> {
     //Criei uma query no banco que busca usuarios pelo email
     //Optional = O findByEmail pode encontrar um usuario pelo o email ou não
     Optional<UserEntity> findByEmail(String email);
+
+    Boolean existsByEmail(String name);
 }
 
