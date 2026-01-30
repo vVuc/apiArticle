@@ -6,13 +6,14 @@ import lombok.*;
 import java.sql.Timestamp;
 import java.util.Set;
 
-@Entity//Entidade do banco de dados
+/**
+ * Está classe representa uma entidade tabela chamada Article do banco de dados
+ * */
+@Entity
 @Table(name = "articles")
-@Builder//Cria um construtor para cada propriedade
 @Getter
 @Setter
-@NoArgsConstructor//Cria um construtor onde nenhuma propriedade e definida
-@AllArgsConstructor//Cria um construtor onde se pode passar todas as propriedades
+@NoArgsConstructor
 public class ArticleEntity {
 
     @Id

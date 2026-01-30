@@ -7,6 +7,9 @@ import org.hibernate.validator.constraints.Length;
 
 import java.util.Set;
 
+/**
+ * Valida se os dados da requisição de edição de um artigo, foram recebidos no formato esperado pelo sistema
+ */
 @Data
 public class EditArticleRequest {
     @Length(max = 130)

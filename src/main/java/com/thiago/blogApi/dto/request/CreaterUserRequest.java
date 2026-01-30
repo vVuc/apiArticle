@@ -8,6 +8,9 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/**
+ * Valida se os dados da requisição de criação de usuário, foram recebidos em um formato esperado pelo sistema
+ */
 @Data
 @Builder
 @NoArgsConstructor

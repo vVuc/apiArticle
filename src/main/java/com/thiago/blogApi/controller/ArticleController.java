@@ -9,12 +9,22 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+/**
+ * Mapeias as operações referente aos artigos no endereço /article
+ */
 @RestController
 @RequestMapping("/article")
 @AllArgsConstructor
 public class ArticleController {
     private final ArticleService articleService;
 
+    /**
+     * Operação criação de artigo recebe os dados da requisição e os
+     * envia para o serviço de criação de artigo
+     *
+     * @param articleRequest Dto Referente aos dados do artigo
+     * @return ResponseEntity com statusCode 201 sem body
+     */
     @PostMapping
     public ResponseEntity<Void> createArticle(@RequestBody @Valid CreaterArticleRequest articleRequest) {
         System.out.println("createArticle Controller");
@@ -23,6 +33,12 @@ public class ArticleController {
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
+    /**
+     * Operação Edição de artigo recebe os dados da requisição e
+     * os envia para a para o serviço de edição de artigos
+     * @param editArticleRequest Dto referente a
+     * @return ResponseEntity com statusCode 200 sem body
+     */
     @PatchMapping
     public ResponseEntity<String> editArticle(@RequestBody @Valid EditArticleRequest editArticleRequest){
         System.out.println("Entrou no editArticleController");

@@ -11,26 +11,24 @@ import com.thiago.blogApi.repository.UserRepository;
 
 import lombok.RequiredArgsConstructor;
 
-// - Pode se registrar no sistema
-// - Quando clicado na tela de *Registrar*
-// - Deve inserir os dados de 'Nome Completo', 'Email' e 'Senha'
 
-// * Senha deve ter ao menos 8 caracteres incluindo, uma letra maiuscula.
-// * O email deve ser registrado como acesso unico.
-// * O nome deve ter limite de 100 caracteres.
+/**
+ * Serviço que gerências as operações referente ao usuário
+ */
 @Service
-// Estava tendo um problema com a incialização dos metodos final contudo
-// utilizando este construtor eu
-// vou conseguir inicializar eles automaticamente economizando muitas linhas de
-// codigo
 @RequiredArgsConstructor
 public class UserService {
     private final PasswordEncoder passwordEncoder;
     private final UserRepository userRepository;
 
-
+    /**
+     * Registra um novo usuario no sistema
+     *
+     * @param name nome do usuário
+     * @param email email do usuário
+     * @param password senha do usuário criptografada
+     */
     public void registerUser(String name, String email, String password) {
-        System.out.println("A requisição está sendo processada");
 
         if (userRepository.existsByEmail(email)){
             throw new ConflictException("Este email já foi cadastrado");

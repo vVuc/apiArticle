@@ -14,7 +14,9 @@ import java.time.Instant;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-
+/**
+ * Serviço que gerências as operações referente ao Artigo
+ */
 @Service
 @RequiredArgsConstructor
 public class ArticleService {
@@ -22,16 +24,18 @@ public class ArticleService {
     private final CategoryRepository categoryRepository;
     private final ArticleRepository articleRepository;
 
+    /**
+     * Cria um novo artigo
+     *
+     * @param title Titulo do artigo
+     * @param content Contudo do artigo
+     * @param categoriesId Categorias referente ao artigo
+     * @param ownerEmail Escritor do artigo
+     */
     public void createdArticle(String title, String content, List<Long> categoriesId, String ownerEmail) {
-
-        //TODO:Eu não gosto deste código ele CONCERTEZA poderia ser mais otimizado
-//        userRepository.findByEmail(ownerEmail).ifPresent(owner ->{
-//            owner.getName();
-//        });
         UserEntity owner = userRepository.findByEmail(ownerEmail)
                 .orElseThrow(() -> new BadRequestException("Owner não encontrado"));
 
-        //Set.of(); é um mecanismo para fazer com que um Set se torne imutável
         Set<CategoryEntity> categories = new HashSet<>();
         for (Long id : categoriesId) {
             categories.add(categoryRepository.findById(id)
@@ -50,21 +54,26 @@ public class ArticleService {
         articleRepository.save(newArticle);
     }
 
+    /**
+     * Edita um artigo existente no sistema
+     *
+     * @param title Opcional titulo do artigo
+     * @param content Opcional contudo do artigo
+     * @param categoriesId Opcional categorias referente ao artigo
+     * @param articleId Id do artigo que sera editado
+     */
     public void editArticle(String title, String content, Set<Long> categoriesId, Long articleId) {
         ArticleEntity editableArticle = articleRepository.findById(articleId).orElseThrow(() -> new BadRequestException("O artigo não foi encontrado"));
 
         if (title != null) {
             editableArticle.setTitle(title);
         }
-//        title.ifPresent(editableArticle::setTitle);
 
         if (content != null) {
             editableArticle.setContent(content);
         }
-//        content.ifPresent(editableArticle::setContent);
 
         if (categoriesId != null) {
-            //Set faz o trabalho de evitar categorias duplicadas, contudo acredito que eu deveria dizer que isto é um erro para o usuário
             Set<CategoryEntity> categories = new HashSet<>();
             for (Long id : categoriesId) {
                 categories.add(categoryRepository.findById(id)
@@ -74,7 +83,6 @@ public class ArticleService {
         }
 
         articleRepository.save(editableArticle);
-
     }
 }
 

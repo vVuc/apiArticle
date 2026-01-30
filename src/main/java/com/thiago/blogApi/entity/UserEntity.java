@@ -5,19 +5,14 @@ import lombok.*;
 
 import java.util.Set;
 
-// Define que está classe representa uma entidade
+/**
+ * Esta classe representa uma entidade tabela chamada users do banco de dados
+ */
 @Entity
-// Define regras para a tabela neste caso estamos especificando um nome para a
-// tabela
 @Table(name = "users")
-// Implementa um padrão de builder para criação de objetos
-@Builder
 @Getter
 @Setter
-// Cria um constructor vazio
 @NoArgsConstructor
-// Cria um constructor com todos os campos
-@AllArgsConstructor
 public class UserEntity {
 
     @Id

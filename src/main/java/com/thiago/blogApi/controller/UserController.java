@@ -13,6 +13,9 @@ import com.thiago.blogApi.service.UserService;
 
 import lombok.AllArgsConstructor;
 
+/**
+ * Mapeia as operações referentes ao usuário no endereço /users
+ */
 @RestController
 @RequestMapping("/users")
 @AllArgsConstructor

@@ -5,12 +5,13 @@ import lombok.*;
 
 import java.util.Set;
 
+/**
+ * Esta classe representa uma entidade tabela chamada categories no banco de dados
+ * */
 @Entity
 @Table(name = "categories")
-@Builder
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
 public class CategoryEntity {
     @Id

@@ -11,6 +11,9 @@ import org.hibernate.validator.constraints.Length;
 
 import java.util.List;
 
+/**
+ * Valida se os dados da requisição de criação de usuário, foram recebidos no formato esperado pelo sistema
+ */
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
