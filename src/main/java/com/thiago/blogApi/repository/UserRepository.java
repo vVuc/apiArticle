@@ -25,7 +25,7 @@ public interface UserRepository extends JpaRepository<UserEntity,Long> {
     /**
      * Verifica se existe um usuário com o email especificado
      *
-     * @param email Email do usuario
+     * @param email Email do usuário
      * @return Boolean true se o email existir false caso não exista
      */
     Boolean existsByEmail(String email);

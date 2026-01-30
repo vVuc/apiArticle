@@ -15,7 +15,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class CreaterUserRequest {
+public class CreateUserRequest {
 
     @NotBlank(message = "O name é obrigatório")
     @Size(max = 100,min = 1,message = "Nome deve estar entra 100 e 1 caracters")

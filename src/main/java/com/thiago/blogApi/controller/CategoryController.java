@@ -1,6 +1,6 @@
 package com.thiago.blogApi.controller;
 
-import com.thiago.blogApi.dto.request.CreaterCategoryRequest;
+import com.thiago.blogApi.dto.request.CreateCategoryRequest;
 import com.thiago.blogApi.service.CategoryService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
@@ -21,8 +21,7 @@ public class CategoryController {
     private CategoryService categoryService;
 
     @PostMapping
-    public ResponseEntity<Void> createCategory(@RequestBody @Valid CreaterCategoryRequest categoryRequest) {
-        System.out.println("Test");
+    public ResponseEntity<Void> createCategory(@RequestBody @Valid CreateCategoryRequest categoryRequest) {
         categoryService.createCategory(categoryRequest.getName());
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }

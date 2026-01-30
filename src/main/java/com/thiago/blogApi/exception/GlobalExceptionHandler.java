@@ -13,18 +13,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    public static class ApiError {
-        public final String message;
-        public final Integer statusCode;
-        public final String statusName;
-
-        public ApiError(String message,
-                        Integer statusCode,
-                        String statusName) {
-            this.message = message;
-            this.statusCode = statusCode;
-            this.statusName = statusName;
-        }
+    public record ApiError(String message, Integer statusCode, String statusName) {
     }
 
     /**

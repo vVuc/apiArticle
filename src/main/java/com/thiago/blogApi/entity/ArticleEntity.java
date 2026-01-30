@@ -24,8 +24,7 @@ public class ArticleEntity {
 
     @Column(name = "content",length = 10000,nullable = false)
     private String content;
-    //Deveria ser uma valor do tipo data contudo ainda não sei como lidar
-    //com este valor em java
+
     @Column(name = "created_data",nullable = false)
     private Long createdData;
 
